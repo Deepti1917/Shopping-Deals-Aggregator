@@ -1,0 +1,63 @@
+
+:root {
+
+  --bg-canvas: #eceee9;
+  --surface-paper: #ffffff;
+  --surface-subtle: #f4f5f1;
+  --surface-muted: #ebede8;
+  --ink: #111210;
+  --ink-secondary: #555852;
+  --ink-muted: #595c55;
+  --accent-lime: #b8ff01;
+  --accent-lime-card: #a8e828;
+  --accent-lime-hover: #9be016;
+  --accent-lime-soft: #e9f8c4;
+  --accent-lime-text: #4d7c00;
+  --border-subtle: #e3e5df;
+  --border-strong: #111210;
+  --status-warn-bg: #fff8db;
+  --status-warn-border: #b45309;
+  --overlay-scrim: rgba(17, 18, 16, 0.42);
+  --surface-lime-glass: rgba(255, 255, 255, 0.58);
+  --shadow-soft: 0 4px 16px rgba(17, 18, 16, 0.06);
+  --shadow-dock: 0 8px 24px rgba(17, 18, 16, 0.10);
+
+  /* Typography (Non-Inter / Non-Geist) */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.8125rem;    /* 13px */
+  --text-base: 0.875rem;   /* 14px */
+  --text-md: 1rem;         /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+
+  /* Compact 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  /* Moderate Crisp Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Layout & Chrome */
+  --app-max-width: 430px;
+  --header-height: 56px;
+  --bottom-nav-height: 64px;
+  --z-sticky-nav: 30;
+  --z-overlay: 40;
+  --z-sheet: 50;
+
+  /* Motion */
+  --dur-micro: 100ms;
+  --dur-short: 180ms;
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
+}
