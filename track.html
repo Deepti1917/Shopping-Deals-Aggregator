@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EverydayDeals: Track &amp; Live Deals</title>
+  <meta name="description" content="Guest session visited deals history and 15-minute live stock and price updates.">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header + Segmented Tabs -->
+    <header class="track-top-bar">
+      <div class="track-header-row">
+        <h1 class="details-header-title">Track &amp; Live Deals</h1>
+        <button
+          type="button"
+          class="refresh-pill-btn"
+          id="refresh-btn"
+          title="Sync live stock feed (Shortcut: R)"
+        >
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.5 8A5.5 5.5 0 1 1 11.8 4.1M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span id="refresh-label">Refresh (R)</span>
+        </button>
+      </div>
+
+      <div class="segment-row" role="tablist" aria-label="Track views">
+        <button type="button" class="segment-btn" id="tab-visited" role="tab" aria-selected="true" data-tab="visited">
+          My visited deals
+        </button>
+        <button type="button" class="segment-btn" id="tab-live" role="tab" aria-selected="false" data-tab="live">
+          Live updates
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content" style="padding-top: var(--space-3);">
+      <!-- Recently Visited (Guest Session) -->
+      <section id="visited-section" aria-labelledby="visited-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="visited-heading">Recently visited (guest session)</h2>
+          <button type="button" class="see-all-btn" id="clear-history-btn" hidden>Clear</button>
+        </div>
+
+        <div class="track-list" id="visited-list">
+          <!-- Rendered by track.js -->
+        </div>
+
+        <div class="empty-state" id="visited-empty" hidden>
+          <p style="margin: 0; font-weight: 600;">No visited deals saved yet.</p>
+          <p style="margin: 0; font-size: var(--text-xs); color: var(--ink-secondary);">
+            Tap Visit site on any deal to track its live stock and price here without an account.
+          </p>
+          <a href="./index.html" class="reopen-link">Browse live deals</a>
+        </div>
+      </section>
+
+      <!-- Live Deal & Stock Feed (15-Min Sync) -->
+      <section id="feed-section" aria-labelledby="feed-heading">
+        <div class="section-head">
+          <h2 class="section-title" id="feed-heading">Live deal &amp; stock feed (15-min sync)</h2>
+          <span class="see-all-btn" id="sync-status-label" style="cursor: default;">Synced 2m ago</span>
+        </div>
+
+        <div class="track-list" id="live-feed-list">
+          <!-- Rendered by track.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Navigation Dock (Track Active) -->
+    <div class="bottom-dock-wrap">
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <a href="./index.html" class="nav-tab" id="nav-home">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 8L9 2.5L15.5 8V15.5H11V10.5H7V15.5H2.5V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="./search.html" class="nav-tab" id="nav-search" aria-label="Search deals">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12.2 12.2L15.8 15.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Search</span>
+        </a>
+        <button type="button" class="nav-tab" id="nav-track" aria-current="page">
+          <span class="nav-icon-badge">
+            <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3 4.5H15M3 9H15M3 13.5H10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span>Track</span>
+          <span class="nav-count" id="nav-visited-badge" hidden>0</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="./track.js"></script>
+</body>
+</html>
