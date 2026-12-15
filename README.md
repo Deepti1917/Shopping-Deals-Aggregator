@@ -33,7 +33,7 @@ All **4 core MVP screens** from the PRD are built as a lightweight, zero-depende
 
 No build step or package installation is needed:
 
-1. Open `index.html` directly in any browser, **or**
-2. Serve the folder locally (e.g. with VS Code Live Server or `npx serve .`) and open `http://localhost:3000`.
+ Open `index.html` directly in any browser.
+
 
 ---
