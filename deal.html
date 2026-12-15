@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EverydayDeals: Deal Details</title>
+  <meta name="description" content="Live availability, transparent landed cost breakdown, next-day delivery cutoff, and direct partner jump-out.">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header: [<-] Details [Refresh Now (R)] -->
+    <header class="details-top-bar">
+      <a
+        href="./search.html"
+        class="icon-circle-btn"
+        aria-label="Back to Search"
+        title="Back to Search"
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M11.5 4L6.5 9L11.5 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <h1 class="details-header-title">Details</h1>
+
+      <button
+        type="button"
+        class="refresh-pill-btn"
+        id="refresh-now-btn"
+        title="Verify live status (Shortcut: R)"
+      >
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M13.5 8A5.5 5.5 0 1 1 11.8 4.1M13.5 2.5V5.5H10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span id="refresh-btn-label">Refresh (R)</span>
+      </button>
+    </header>
+
+    <main class="main-content" id="main-content" style="padding-top: var(--space-2);">
+      <!-- Non-blocking refresh timeout banner -->
+      <div class="status-banner" id="error-banner" role="status" hidden>
+        <span>Could not refresh live status right now. Showing last verified info.</span>
+        <button type="button" class="clear-btn" id="dismiss-banner-btn" aria-label="Dismiss alert">x</button>
+      </div>
+
+      <!-- Verification freshness + Status Badge -->
+      <div class="details-verified-row">
+        <span id="last-verified-text">Last verified: 3 mins ago</span>
+        <span class="pill-dark" id="deal-status-pill">Live deal</span>
+      </div>
+
+      <!-- Product Image Container -->
+      <section aria-label="Product preview">
+        <div class="details-hero-card" id="product-hero-box">
+          <div id="product-icon-wrap" style="color: var(--ink);"></div>
+          <span class="deal-thumb-label" id="product-pack-label">30 Pack</span>
+        </div>
+        <div class="carousel-dots" aria-hidden="true">
+          <span class="carousel-dot" aria-selected="true"></span>
+          <span class="carousel-dot" aria-selected="false"></span>
+          <span class="carousel-dot" aria-selected="false"></span>
+        </div>
+      </section>
+
+      <!-- Title & Category -->
+      <section aria-labelledby="deal-title">
+        <h2 class="details-product-title" id="deal-title">Sanitary Pads XL (30 Pack)</h2>
+        <span class="details-category-label" id="deal-category">Hygiene</span>
+      </section>
+
+      <!-- Source Platform Row -->
+      <section class="store-card-row" aria-label="Partner platform">
+        <div class="store-identity">
+          <span class="store-avatar" id="store-avatar" aria-hidden="true">A</span>
+          <div>
+            <div class="store-name" id="store-name">Partner Store A</div>
+            <div class="store-sub">Verified partner listing</div>
+          </div>
+        </div>
+        <span class="badge badge-lime" id="nextday-badge">Deliver tomorrow</span>
+      </section>
+
+      <!-- Transparent Landed Cost Breakdown -->
+      <section aria-labelledby="cost-heading">
+        <h3 class="section-title" id="cost-heading" style="margin-bottom: var(--space-2);">Landed cost breakdown</h3>
+        <table class="cost-table" aria-label="Price and shipping breakdown">
+          <tbody>
+            <tr>
+              <td>Item price</td>
+              <td id="item-price-val">Rs. 189</td>
+            </tr>
+            <tr>
+              <td>Shipping fee</td>
+              <td id="ship-price-val">Rs. 0 (Free)</td>
+            </tr>
+            <tr class="total-row">
+              <td>Total landed cost</td>
+              <td id="total-price-val">Rs. 189</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Delivery Cutoff Callout -->
+      <div class="delivery-callout" id="delivery-callout">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px;">
+          <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9 5.5V9.5L11.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span id="delivery-cutoff-text">Order today -> Deliver tomorrow (Order before 8 PM)</span>
+      </div>
+
+      <!-- Deal Insight -->
+      <div class="insight-row" id="insight-row">
+        <span style="color: var(--ink-secondary); font-weight: 600;">Deal insight</span>
+        <span style="font-weight: 700; color: var(--ink);" id="deal-insight-text">Rs. 31 below avg</span>
+      </div>
+    </main>
+
+    <!-- Floating Bottom Action Dock (Total Landed Cost + Visit Site CTA) -->
+    <div class="bottom-dock-wrap">
+      <div class="details-bottom-dock">
+        <div class="dock-price-stack">
+          <span class="dock-price-label">Total landed</span>
+          <span class="dock-price-value" id="dock-total-val">Rs. 189</span>
+        </div>
+        <a
+          href="https://example.com/deals/pads-xl-30"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="dock-cta-btn"
+          id="visit-site-btn"
+        >
+          <span>Visit site</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3.5 10.5L10.5 3.5M10.5 3.5H5.5M10.5 3.5V8.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./deal.js"></script>
+</body>
+</html>
